@@ -21,6 +21,14 @@ import maskIcon from '@/assets/favicon/safari-pinned-tab.svg';
 
     <link rel="canonical" href={canonicalUrl} />
 
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
     <!-- Favicon -->
     <link rel="apple-touch-icon" sizes="180x180" href={appleTouchIcon.src} />
     <link rel="icon" type="image/png" sizes="32x32" href={icon32.src} />
@@ -62,7 +70,7 @@ import maskIcon from '@/assets/favicon/safari-pinned-tab.svg';
     <!-- <meta name="twitter:data2" content="3 minutes" /> -->
     <title>{title}</title>
   </head>
-  <body class="flex flex-col min-h-screen">
+  <body class="min-h-screen">
     <slot />
   </body>
 </html>

@@ -1,0 +1,19 @@
+---
+const { eyebrow, title, description } = Astro.props as {
+  eyebrow: string
+  title: string
+  description: string
+}
+---
+
+<div class="stage-header relative z-10 mb-8 max-w-3xl md:mb-12">
+  <p class="mb-3 inline-flex rounded-full border border-lime-300/40 bg-lime-300/10 px-3 py-1 text-xs font-black uppercase tracking-[0.24em] text-lime-200">
+    {eyebrow}
+  </p>
+  <h2 class="text-balance text-3xl font-black tracking-tight text-white sm:text-4xl md:text-5xl">
+    {title}
+  </h2>
+  <p class="mt-4 text-pretty text-base text-slate-300 md:text-lg">
+    {description}
+  </p>
+</div>

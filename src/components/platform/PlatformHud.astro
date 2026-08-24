@@ -1,0 +1,27 @@
+---
+type NavItem = { label: string; href: string }
+const { items } = Astro.props as { items: readonly NavItem[] }
+---
+
+<header class="fixed inset-x-0 top-0 z-40 border-b border-cyan-300/20 bg-slate-950/78 px-4 py-3 shadow-[0_10px_40px_rgba(0,0,0,0.25)] backdrop-blur md:px-6">
+  <nav class="mx-auto flex max-w-7xl items-center gap-3" aria-label="Main navigation">
+    <a class="group flex min-h-11 shrink-0 items-center gap-3 rounded-full pr-2 font-black tracking-tight text-white" href="/" aria-label="KhoaSolo home">
+      <span class="grid size-10 place-items-center rounded-xl border-2 border-lime-300 bg-slate-900 text-sm text-lime-300 shadow-[4px_4px_0_#0ea5e9] transition-transform group-hover:-translate-y-0.5">KS</span>
+      <span class="hidden sm:block">
+        <span class="block text-sm uppercase leading-none text-cyan-200">KhoaSolo</span>
+        <span class="block text-xs font-bold uppercase tracking-[0.24em] text-slate-400">Full-stack Engineer</span>
+      </span>
+    </a>
+
+    <div class="ml-auto flex items-center gap-2 overflow-x-auto py-1 [scrollbar-width:none]">
+      {items.map((item) => (
+        <a
+          class="min-h-11 shrink-0 rounded-full border border-cyan-300/20 bg-slate-900/70 px-3 py-2 text-xs font-extrabold uppercase tracking-[0.16em] text-slate-300 transition hover:-translate-y-0.5 hover:border-lime-300 hover:text-lime-200 md:px-4"
+          href={item.href}
+        >
+          {item.label}
+        </a>
+      ))}
+    </div>
+  </nav>
+</header>
