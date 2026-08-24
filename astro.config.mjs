@@ -3,23 +3,20 @@ import lastmod from './lastmod.json'
 
 // https://astro.build/config
 import mdx from '@astrojs/mdx'
-import tailwind from '@astrojs/tailwind'
 import sitemap from '@astrojs/sitemap'
 import robotsTxt from 'astro-robots-txt'
+
+import tailwindcss from '@tailwindcss/vite';
 
 const DOMAIN = 'https://khoasolo.com'
 
 // https://astro.build/config
 export default defineConfig({
   site: DOMAIN,
+
   /* trailingSlash: 'never', */
   integrations: [
     mdx(),
-    tailwind({
-      config: {
-        applyBaseStyles: false,
-      },
-    }),
     sitemap({
       priority: 0.7,
       lastmod: new Date(),
@@ -38,5 +35,10 @@ export default defineConfig({
       host: true,
     }),
   ],
+
+  vite: {
+    plugins: [tailwindcss()],
+  },
+
   experimental: {},
 })
