@@ -3,9 +3,9 @@ type SkillGroup = { title: string; items: readonly string[] }
 const { groups } = Astro.props as { groups: readonly SkillGroup[] }
 ---
 
-<div class="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+<div class="grid gap-4 md:grid-cols-2 xl:grid-cols-5" data-gsap-stagger>
   {groups.map((group) => (
-    <article class="inventory-card rounded-3xl border border-cyan-300/20 bg-slate-900/72 p-5 shadow-[10px_10px_0_rgba(14,165,233,0.12)] backdrop-blur transition hover:-translate-y-1 hover:border-lime-300/60">
+    <article class="inventory-card rounded-3xl border border-cyan-300/20 bg-slate-900/72 p-5 shadow-[10px_10px_0_rgba(14,165,233,0.12)] backdrop-blur transition hover:-translate-y-1 hover:border-lime-300/60" data-gsap-child>
       <h3 class="mb-4 flex items-center justify-between gap-3 text-lg font-black text-white">
         <span>{group.title}</span>
         <span class="rounded-md border border-cyan-300/25 px-2 py-1 text-xs uppercase tracking-widest text-cyan-200">slot</span>

@@ -11,7 +11,7 @@ type Portal = {
 const { project, variant = 'cyan' } = Astro.props as { project: Portal; variant?: 'cyan' | 'lime' | 'amber' }
 ---
 
-<article class:list={['portal-card group relative overflow-hidden rounded-[2rem] border bg-slate-900/78 p-5 shadow-[12px_12px_0_rgba(0,0,0,0.24)] backdrop-blur transition hover:-translate-y-1 md:p-6', variant]}>
+<article class:list={['portal-card group relative overflow-hidden rounded-[2rem] border bg-slate-900/78 p-5 shadow-[12px_12px_0_rgba(0,0,0,0.24)] backdrop-blur transition hover:-translate-y-1 md:p-6', variant]} data-gsap-child>
   <div class="portal-arch pointer-events-none absolute right-5 top-5 grid size-20 place-items-center rounded-t-full border-2 border-current opacity-35" aria-hidden="true">
     <span class="size-9 rounded-full bg-current opacity-25"></span>
   </div>
