@@ -1,5 +1,5 @@
 ---
-type NavItem = { label: string; href: string };
+type NavItem = { label: string; href: string; aliases?: readonly string[] };
 const { items } = Astro.props as { items: readonly NavItem[] };
 ---
 
@@ -14,7 +14,11 @@ const { items } = Astro.props as { items: readonly NavItem[] };
     <div class="desktop-nav">
       {
         items.map((item) => (
-          <a href={item.href} data-section-link>
+          <a
+            href={item.href}
+            data-section-link
+            data-section-aliases={item.aliases?.join(" ")}
+          >
             {item.label}
             <span class="nav-dot" aria-hidden="true" />
           </a>

@@ -67,7 +67,12 @@ function initLanding() {
   const links = Array.from(
     document.querySelectorAll<HTMLAnchorElement>("[data-section-link]"),
   );
-  const observedIds = new Set(links.map((link) => link.hash.slice(1)));
+  const linkSections = new Map(
+    links.map((link) => [
+      link,
+      [link.hash.slice(1), ...(link.dataset.sectionAliases?.split(" ") ?? [])],
+    ]),
+  );
   const sections = Array.from(
     root.querySelectorAll<HTMLElement>("section[id]"),
   );
@@ -85,11 +90,7 @@ function initLanding() {
           (a, b) => a[1] - b[1],
         )[0]?.[0];
         links.forEach((link) => {
-          if (
-            current &&
-            observedIds.has(current) &&
-            link.hash === `#${current}`
-          )
+          if (current && linkSections.get(link)?.includes(current))
             link.setAttribute("aria-current", "location");
           else link.removeAttribute("aria-current");
         });

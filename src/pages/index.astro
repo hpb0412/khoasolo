@@ -5,32 +5,27 @@ import PlatformBridge from "@/components/platform/PlatformBridge.astro";
 import StageHeader from "@/components/platform/StageHeader.astro";
 import SkillInventory from "@/components/platform/SkillInventory.astro";
 import ProjectPortal from "@/components/platform/ProjectPortal.astro";
+import ExperienceCheckpoint from "@/components/platform/ExperienceCheckpoint.astro";
 import PlatformFooter from "@/components/platform/PlatformFooter.astro";
 import Avatar from "@/assets/avatar.jpeg";
 import {
   contacts,
+  experience,
   experiments,
+  experimentTools,
+  profile,
   projects,
   skillGroups,
   values,
 } from "@/data/platformPortfolio";
 
-const years = new Date().getFullYear() - 2013;
-const title = "Khoa Do — Senior Full-Stack Engineer";
-const desc =
-  "I give complex systems a way forward. Khoa Do, senior full-stack engineer working across interfaces, APIs, infrastructure, and careful platform modernization.";
+const { title, description: desc } = profile;
 const image = {
   url: "https://ik.imagekit.io/hpb/tr:w-1200/khoasolo-cover.jpg?updatedAt=1680789804228",
   alt: "KhoaSolo portfolio cover image",
   w: 1200,
   h: 628,
 };
-const previews = ["epd", "costctl", "party-scout"];
-const projectDescriptions = [
-  "Making environmental product data comparable. Parse EPDs, trace the source of each value, and compare embodied carbon across the full lifecycle.",
-  "An expense platform built end to end: database schema, authentication, RPC APIs, and a dashboard for understanding where the money goes.",
-  "An experiment in local-first browser storage, built with IndexedDB and a full-stack TypeScript monorepo.",
-];
 ---
 
 <PlatformLayout title={title} desc={desc} image={image}>
@@ -46,8 +41,7 @@ const projectDescriptions = [
             class="identity-avatar"
           />
           <p>
-            <span>Khoa Do</span><span class="mono"
-              >Senior full-stack engineer</span>
+            <span>Khoa Do</span><span class="mono">{profile.role}</span>
           </p>
         </div>
         <h1 id="hero-title" data-hero-enter>
@@ -57,11 +51,10 @@ const projectDescriptions = [
           <span>way forward.</span>
         </h1>
         <p class="hero-description" data-hero-enter>
-          I build fast, maintainable software—and modernize the systems behind
-          it. From the first interface to the last deployment.
+          {profile.introduction}
         </p>
         <div class="hero-actions" data-hero-enter>
-          <a class="button button-primary" href="#projects"
+          <a class="button button-primary" href="#experience"
             >Explore my work <span aria-hidden="true">↗</span></a
           >
           <a class="text-link" href="#contact"
@@ -78,20 +71,24 @@ const projectDescriptions = [
 
     <div class="career-strip section-wrap" aria-label="Career at a glance">
       <p>
-        <span class="career-value">{years}+</span><span
-          >years shipping<br />production software</span>
+        <span class="career-value">{profile.yearsExperience}</span><span
+          >years shipping<br />production software</span
+        >
       </p>
-      <p>
-        <span class="career-company">Tamara Pay</span><span
-          >Senior software engineer<br /><span class="mono">2021 — present</span
-          ></span>
-      </p>
-      <p>
-        <span class="career-company">Zalora</span><span
-          >Previously, web technical lead<br /><span class="mono"
-            >2017 — 2021</span
-          ></span>
-      </p>
+      {
+        experience.slice(0, 2).map((item) => (
+          <p>
+            <>
+              <span class="career-company">{item.company}</span>
+              <span>
+                {item.role}
+                <br />
+                <span class="mono">{item.period}</span>
+              </span>
+            </>
+          </p>
+        ))
+      }
     </div>
 
     <section
@@ -139,9 +136,25 @@ const projectDescriptions = [
           eyebrow="The toolkit"
           title="The whole delivery loop"
           id="skills-title"
-          description="Interfaces, APIs, databases, deployment. The tools change; taking responsibility for the whole thing doesn’t."
+          description="React and TypeScript first, backed by Node.js, testing, and delivery tools that keep production changes predictable."
         />
         <SkillInventory groups={skillGroups} />
+      </div>
+    </section>
+
+    <section
+      id="experience"
+      class="portfolio-section section-wrap experience-section"
+      aria-labelledby="experience-title"
+    >
+      <StageHeader
+        eyebrow="Professional impact"
+        title="The work behind the approach."
+        id="experience-title"
+        description="Frontend architecture, platform migrations, and technical leadership inside fintech and e-commerce teams."
+      />
+      <div class="experience-list">
+        {experience.map((item) => <ExperienceCheckpoint item={item} />)}
       </div>
     </section>
 
@@ -154,19 +167,10 @@ const projectDescriptions = [
         eyebrow="Selected work"
         title="Ideas, taken all the way."
         id="projects-title"
-        description="Personal products and experiments. A place to follow a problem through the stack, not just to try a new framework."
+        description="A featured environmental-data tool, alongside earlier work in small-business finance tracking and local-first browser storage."
       />
       <div class="project-grid">
-        {
-          projects.map((project, index) => (
-            <ProjectPortal
-              project={project}
-              preview={previews[index]}
-              description={projectDescriptions[index]}
-              featured={index === 0}
-            />
-          ))
-        }
+        {projects.map((project) => <ProjectPortal project={project} />)}
       </div>
     </section>
 
@@ -189,6 +193,12 @@ const projectDescriptions = [
             target="_blank"
             rel="noreferrer">More on GitHub <span aria-hidden="true">↗</span></a
           >
+          <div class="experiment-tools">
+            <p class="mono">Exploration tools</p>
+            <ul aria-label="Tools used for personal experiments">
+              {experimentTools.map((tool) => <li>{tool}</li>)}
+            </ul>
+          </div>
         </div>
         <div class="experiment-list">
           {

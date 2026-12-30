@@ -478,12 +478,116 @@ body:has(.portfolio-shell) {
   line-height: 1.65;
 }
 
-/* Genuine project screens, captured from the linked public products. */
+/* Professional work uses open rows; secondary detail stays optional. */
+.experience-list {
+  border-bottom: 1px solid var(--line);
+}
+.experience-entry {
+  display: grid;
+  grid-template-columns: 0.9fr 1.4fr;
+  gap: 104px;
+  padding-block: 40px;
+  border-top: 1px solid var(--line);
+}
+.experience-identity > .mono {
+  color: var(--muted);
+}
+.experience-identity h3 {
+  margin-top: 16px;
+  font-size: 30px;
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+}
+.experience-role {
+  margin-top: 12px !important;
+  font-size: 15px;
+  color: var(--secondary);
+}
+.experience-summary {
+  font-size: 16px;
+  line-height: 1.75;
+}
+.experience-highlights {
+  display: grid;
+  gap: 24px;
+  margin-top: 28px !important;
+}
+.experience-highlights h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+.experience-highlights p {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--secondary);
+}
+.experience-details {
+  margin-top: 24px;
+}
+.experience-details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 44px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  list-style: none;
+  cursor: pointer;
+}
+.experience-details summary::-webkit-details-marker {
+  display: none;
+}
+.experience-details summary > span {
+  font-size: 20px;
+  color: var(--secondary);
+  transition: transform 180ms var(--ease);
+}
+.experience-details[open] summary > span {
+  transform: rotate(45deg);
+}
+.experience-details summary:hover {
+  color: var(--accent);
+}
+.experience-details ul {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+  padding-left: 20px;
+  border-left: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--secondary);
+}
+.experiment-tools {
+  max-width: 360px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.experiment-tools > .mono {
+  color: var(--muted);
+}
+.experiment-tools ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--secondary);
+}
+
+/* One genuine product preview; archived work stays compact and text-only. */
 .project-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   column-gap: 40px;
-  row-gap: 64px;
+  row-gap: 40px;
 }
 .project {
   min-width: 0;
@@ -511,12 +615,6 @@ body:has(.portfolio-shell) {
   background: #2d3a2e;
   border-radius: 4px;
   overflow: hidden;
-}
-.project-preview[data-project="costctl"] {
-  background: #3b352d;
-}
-.project-preview[data-project="party-scout"] {
-  background: #30373b;
 }
 .preview-browser {
   overflow: hidden;
@@ -567,6 +665,12 @@ body:has(.portfolio-shell) {
 }
 .project-featured .project-copy {
   padding-top: 0;
+}
+.project-summary .project-copy {
+  padding-top: 0;
+}
+.project-summary .project-stack {
+  padding-bottom: 0 !important;
 }
 .project-meta {
   display: flex;
@@ -806,6 +910,9 @@ body:has(.portfolio-shell) {
   .toolkit-layout {
     gap: 56px;
   }
+  .experience-entry {
+    gap: 56px;
+  }
   .skill-row {
     grid-template-columns: 104px 1fr;
     gap: 16px;
@@ -901,6 +1008,10 @@ body:has(.portfolio-shell) {
   .toolkit-layout {
     grid-template-columns: 1fr;
     gap: 40px;
+  }
+  .experience-entry {
+    grid-template-columns: 0.8fr 1.5fr;
+    gap: 32px;
   }
   .toolkit-layout .section-description {
     max-width: 540px;
@@ -1166,6 +1277,23 @@ body:has(.portfolio-shell) {
   }
   .toolkit-layout {
     gap: 32px;
+  }
+  .experience-entry {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-block: 32px;
+  }
+  .experience-identity h3 {
+    margin-top: 12px;
+  }
+  .experience-role {
+    margin-top: 8px !important;
+  }
+  .experience-summary {
+    font-size: 15px;
+  }
+  .experience-highlights {
+    margin-top: 24px !important;
   }
   .skill-row {
     grid-template-columns: 1fr;

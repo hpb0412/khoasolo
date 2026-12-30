@@ -1,41 +1,46 @@
 ---
-type Experience = {
-  level: string
-  company: string
-  role: string
-  period: string
-  theme: string
-  stack: readonly string[]
-  highlights: readonly string[]
-}
+import type { experience } from "@/data/platformPortfolio";
 
-const { item } = Astro.props as { item: Experience }
+type Experience = (typeof experience)[number];
+const { item } = Astro.props as { item: Experience };
+const headingId = `experience-${item.company.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 ---
 
-<article class="checkpoint relative grid gap-5 rounded-[2rem] border border-cyan-300/20 bg-slate-900/76 p-5 shadow-[12px_12px_0_rgba(14,165,233,0.1)] backdrop-blur md:grid-cols-[14rem_1fr] md:p-6">
-  <div class="checkpoint-flag relative rounded-2xl border border-lime-300/30 bg-slate-950/70 p-4">
-    <p class="text-xs font-black uppercase tracking-[0.24em] text-lime-200">{item.level}</p>
-    <h3 class="mt-3 text-2xl font-black text-white">{item.company}</h3>
-    <p class="mt-2 font-bold text-cyan-200">{item.role}</p>
-    <p class="mt-1 text-sm text-slate-400">{item.period}</p>
-  </div>
-
-  <div>
-    <p class="mb-4 inline-flex rounded-full border border-amber-300/25 bg-amber-300/10 px-3 py-1 text-xs font-black uppercase tracking-[0.2em] text-amber-200">
-      {item.theme}
-    </p>
-    <ul class="space-y-3 text-slate-300">
-      {item.highlights.map((highlight) => (
-        <li class="flex gap-3">
-          <span class="mt-2 size-2 shrink-0 rounded-full bg-lime-300 shadow-[0_0_18px_rgba(190,242,100,0.8)]" aria-hidden="true"></span>
-          <span>{highlight}</span>
-        </li>
-      ))}
+<article class="experience-entry" aria-labelledby={headingId}>
+  <header class="experience-identity">
+    <p class="mono">{item.period}</p>
+    <h3 id={headingId}>{item.company}</h3>
+    <p class="experience-role">{item.role}</p>
+  </header>
+  <div class="experience-content">
+    <p class="experience-summary">{item.summary}</p>
+    <ul
+      class="experience-highlights"
+      aria-label={`${item.company} selected achievements`}
+    >
+      {
+        item.highlights.map((highlight) => (
+          <li>
+            <h4>{highlight.title}</h4>
+            <p>{highlight.body}</p>
+          </li>
+        ))
+      }
     </ul>
-    <ul class="mt-5 flex flex-wrap gap-2" aria-label={`${item.company} technology stack`}>
-      {item.stack.map((stackItem) => (
-        <li class="rounded-lg border border-slate-600 bg-slate-950/70 px-2.5 py-1 text-xs font-bold text-slate-300">{stackItem}</li>
-      ))}
-    </ul>
+    {
+      item.details.length > 0 && (
+        <details class="experience-details">
+          <summary>
+            More at {item.company}
+            <span aria-hidden="true">+</span>
+          </summary>
+          <ul>
+            {item.details.map((detail) => (
+              <li>{detail}</li>
+            ))}
+          </ul>
+        </details>
+      )
+    }
   </div>
 </article>

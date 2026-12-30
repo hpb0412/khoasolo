@@ -1,36 +1,40 @@
 ---
-layout: '@/layouts/PageLayoutMarkdown.astro'
-title: Khoa Do - Frontend and Backend
-description: Khoa Do is expertise in Frontend Development and has a passion for Backend stuff. He loves Functional Programming. Let's check out his Github and Linkedin profiles.
+layout: "@/layouts/PageLayoutMarkdown.astro"
+title: Khoa Do — Senior Frontend Engineer
+description: Senior Frontend Engineer with 13+ years in software engineering, specializing in frontend architecture, platform modernization, and technical leadership in fintech and e-commerce. React, TypeScript, and Node.js full-stack delivery.
 image:
-  url: 'https://ik.imagekit.io/hpb/tr:w-1200/khoasolo-cover.jpg?updatedAt=1680789804228'
-  alt: 'khoasolo cover image'
+  url: "https://ik.imagekit.io/hpb/tr:w-1200/khoasolo-cover.jpg?updatedAt=1680789804228"
+  alt: "KhoaSolo portfolio cover image"
   w: 1200
   h: 628
 ---
 
-#### You reach here, you're interested in me. 🥳 Cool...!
+# Khoa Do
 
-# Ok so... it's about me
+Senior Frontend Engineer | Node.js Full-Stack Development
 
-> In short, **FE** *specialist*, **BE** *hobbyist*
+I have 13+ years in software engineering, specializing in frontend architecture, platform modernization, and technical leadership in fintech and e-commerce. I build with React and TypeScript and deliver full-stack features with Node.js.
 
-I prefer `Functional Programming` although I was grown up with `Object Oriented Programming` in university.
+## Working with what is already there
 
-I am familiar with `Docker` and `Docker-Compose` using `Docker Desktop`.
+A working platform holds business knowledge as well as code. I modernize it with care: evaluate alternatives, keep migration paths clear, and measure the effect on the people using and maintaining it.
 
-I use `Supabase` for `Postgres`, `PlanetScale` for `MySQL`,
-and `Mongo Atlas` for `NoSQL`.
+At **Tamara Pay (Jul 2021 — May 2026)**, I led frontend rebranding, independently delivered an admin migration from Vue 2 to Vue 3, and evaluated architecture alternatives adopted across three products. I onboarded and mentored 4 to 5 engineers while collaborating with teams across Europe, the Middle East, and Asia.
 
-I don't call myself `Fullstack`, but I'll do __everything__ to bring my product _online_.
+At **Zalora (Aug 2017 — Jul 2021)**, I led 7 engineers supporting an e-commerce platform across 6 Asian markets. The work included catalog and checkout redesigns, CI/CD modernization, and production support during peak shopping campaigns.
 
-## Where else you can see me?
+I started at **LogiGear (Oct 2013 — Apr 2017)**, building enterprise test automation features across desktop, web, and mobile.
 
-You will find:
+[See the professional work and its results](/#experience).
 
-- My coding style at
-<a class="link-primary" href="https://github.com/hpb0412/" target="_blank">Github</a>
+## Outside the platform
 
-- My working profile at
-<a class="link-primary" href="https://www.linkedin.com/in/khoadodang/" target="_blank">Linkedin</a>
+I prefer functional programming and like building things to understand how they work. My personal experiments include an AI coding agent, a neural network trained on MNIST, and an Odin binding to a C parser combinator library.
 
+[Explore my personal projects](/#projects) or [browse the experiments](/#experiments).
+
+## Get in touch
+
+- [Email](mailto:mrkhoadodang@gmail.com)
+- [GitHub](https://github.com/hpb0412/)
+- [LinkedIn](https://www.linkedin.com/in/khoadodang/)
