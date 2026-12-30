@@ -1,0 +1,227 @@
+---
+import { previewPalettes } from "@/data/devPalettes";
+---
+
+<details class="local-palette-control" data-local-palette-control open>
+  <summary>Palette preview <span class="mono">Local only</span></summary>
+  <div class="local-palette-body">
+    <label for="local-palette-select">Color scheme</label>
+    <select
+      id="local-palette-select"
+      aria-describedby="local-palette-note"
+      disabled
+    >
+      {
+        previewPalettes.map((palette) => (
+          <option value={palette.id} selected={palette.id === "green"}>
+            {palette.label}
+          </option>
+        ))
+      }
+    </select>
+    <p id="local-palette-note">Resets on reload. Production stays green.</p>
+    <noscript>Enable JavaScript to preview palettes.</noscript>
+  </div>
+</details>
+
+<script is:inline define:vars={{ previewPalettes }}>
+  (() => {
+    const panel = document.querySelector("[data-local-palette-control]");
+    const select = panel?.querySelector("select");
+    const shell = document.querySelector(".portfolio-shell");
+    if (!panel || !select || !shell || panel.dataset.initialized) return;
+    panel.dataset.initialized = "true";
+
+    const root = document.documentElement;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    const description = shell.querySelector("#bridge-desc");
+    const originalMeta = meta?.getAttribute("content");
+    const originalScheme = root.style.colorScheme;
+    const originalDescription = description?.textContent;
+    const uiKeys = Object.keys(
+      previewPalettes.find((palette) => palette.ui).ui,
+    );
+    const paint = [];
+    shell
+      .querySelectorAll(".bridge-scene [fill], .bridge-scene [stroke]")
+      .forEach((element) => {
+        for (const attribute of ["fill", "stroke"]) {
+          const original = element.getAttribute(attribute);
+          if (original?.startsWith("#"))
+            paint.push({ element, attribute, original });
+        }
+      });
+
+    function applyPalette(id) {
+      const palette =
+        previewPalettes.find((item) => item.id === id) ?? previewPalettes[0];
+      select.value = palette.id;
+      panel.style.colorScheme = palette.scheme;
+      if (palette.ui) {
+        for (const [key, value] of Object.entries(palette.ui))
+          root.style.setProperty(`--local-${key}`, value);
+        root.dataset.localPalette = palette.id;
+        root.style.colorScheme = palette.scheme;
+        meta?.setAttribute("content", palette.ui.page);
+        if (description && originalDescription)
+          description.textContent = originalDescription.replace(
+            /new\s+green\s+platform/,
+            "new platform",
+          );
+      } else {
+        delete root.dataset.localPalette;
+        for (const key of uiKeys) root.style.removeProperty(`--local-${key}`);
+        root.style.colorScheme = originalScheme;
+        if (meta && originalMeta !== null && originalMeta !== undefined)
+          meta.setAttribute("content", originalMeta);
+        if (description && originalDescription)
+          description.textContent = originalDescription;
+      }
+      for (const { element, attribute, original } of paint) {
+        element.setAttribute(
+          attribute,
+          palette.scene[original.toLowerCase()] ?? original,
+        );
+      }
+    }
+
+    const onChange = () => applyPalette(select.value);
+    select.addEventListener("change", onChange);
+    applyPalette("green");
+    select.disabled = false;
+
+    document.addEventListener(
+      "astro:before-swap",
+      () => {
+        applyPalette("green");
+        select.removeEventListener("change", onChange);
+      },
+      { once: true },
+    );
+  })();
+</script>
+
+<style is:global>
+  .local-palette-control {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 60;
+    width: min(288px, calc(100vw - 32px));
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 8px 32px rgb(0 0 0 / 16%);
+  }
+  .local-palette-control summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 48px;
+    padding: 12px 16px;
+    font-size: 14px;
+    list-style: none;
+    cursor: pointer;
+  }
+  .local-palette-control summary::-webkit-details-marker {
+    display: none;
+  }
+  .local-palette-control summary::after {
+    content: "+";
+    font-size: 18px;
+  }
+  .local-palette-control[open] summary::after {
+    content: "−";
+  }
+  .local-palette-control summary .mono {
+    margin-left: auto;
+    color: var(--muted);
+  }
+  .local-palette-body {
+    display: grid;
+    gap: 8px;
+    padding: 0 16px 16px;
+  }
+  .local-palette-body label {
+    font-size: 13px;
+    color: var(--secondary);
+  }
+  .local-palette-body select {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--page);
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .local-palette-body select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .local-palette-body p,
+  .local-palette-body noscript {
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  /* All preview overrides live in this development-only component. */
+  html[data-local-palette]:root,
+  html[data-local-palette] body {
+    background: var(--local-page);
+  }
+  html[data-local-palette] .portfolio-shell {
+    --page: var(--local-page);
+    --surface: var(--local-surface);
+    --surface-hover: var(--local-hover);
+    --ink: var(--local-ink);
+    --secondary: var(--local-secondary);
+    --muted: var(--local-muted);
+    --line: var(--local-line);
+    --accent: var(--local-accent);
+    --accent-ink: var(--local-accentInk);
+  }
+  html[data-local-palette] ::selection {
+    background: var(--local-accent);
+    color: var(--local-accentInk);
+  }
+  html[data-local-palette] .portfolio-skip {
+    background: var(--local-accent);
+    color: var(--local-accentInk);
+  }
+  html[data-local-palette] .portfolio-skip:focus-visible {
+    outline-color: var(--local-accent);
+  }
+  html[data-local-palette] .portfolio-shell .button-primary:hover {
+    background: var(--local-accentHover);
+  }
+  html[data-local-palette] .project-preview {
+    background: var(--local-preview);
+  }
+  html[data-local-palette] .preview-browser {
+    border-color: var(--local-frame);
+  }
+  html[data-local-palette] .browser-bar {
+    background: var(--local-browser);
+    color: var(--local-browserInk);
+  }
+  html[data-local-palette] .browser-dots i {
+    background: var(--local-browserDot);
+  }
+  html[data-local-palette] .preview-caption {
+    color: var(--local-caption);
+  }
+
+  @media (max-width: 639px) {
+    .local-palette-control {
+      right: 16px;
+      bottom: 16px;
+    }
+  }
+</style>
