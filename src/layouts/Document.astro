@@ -1,13 +1,13 @@
 ---
-import '@/styles/global.css';
-const { title, desc, image = {} } = Astro.props;
+import "@/styles/global.css";
+const { title, desc, image = {}, themeColor = "#243b55" } = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
 
-import appleTouchIcon from '@/assets/favicon/apple-touch-icon.png';
-import icon32 from '@/assets/favicon/favicon-32x32.png';
-import icon16 from '@/assets/favicon/favicon-16x16.png';
+import appleTouchIcon from "@/assets/favicon/apple-touch-icon.png";
+import icon32 from "@/assets/favicon/favicon-32x32.png";
+import icon16 from "@/assets/favicon/favicon-16x16.png";
 /* import manifest from '@/assets/favicon/site.webmanifest'; */
-import maskIcon from '@/assets/favicon/safari-pinned-tab.svg';
+import maskIcon from "@/assets/favicon/safari-pinned-tab.svg";
 ---
 
 <html lang="en">
@@ -35,11 +35,11 @@ import maskIcon from '@/assets/favicon/safari-pinned-tab.svg';
     <link rel="icon" type="image/png" sizes="16x16" href={icon16.src} />
     <link rel="mask-icon" href={maskIcon.src} color="#243b55" />
     <meta name="msapplication-TileColor" content="#243b55" />
-    <meta name="theme-color" content="#243b55" />
+    <meta name="theme-color" content={themeColor} />
 
     <!-- Primary Meta Tags -->
     <title>{title}</title>
-    <meta name="title" content={desc} />
+    <meta name="title" content={title} />
     <meta name="description" content={desc} />
 
     <!-- Open Graph / Facebook -->
@@ -61,14 +61,13 @@ import maskIcon from '@/assets/favicon/safari-pinned-tab.svg';
     <meta property="twitter:url" content={canonicalUrl} />
     <meta property="twitter:title" content={title} />
     <meta property="twitter:description" content={desc} />
-    <meta property="twitter:image" content={image} />
+    <meta property="twitter:image" content={image.url} />
 
     <!-- extra metadata for Slack unfurls -->
     <meta name="twitter:label1" content="Written by" />
     <meta name="twitter:data1" content="Khoa Do" />
     <!-- <meta name="twitter:label2" content="Reading time" /> -->
     <!-- <meta name="twitter:data2" content="3 minutes" /> -->
-    <title>{title}</title>
   </head>
   <body class="min-h-screen">
     <slot />

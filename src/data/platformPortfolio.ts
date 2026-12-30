@@ -1,9 +1,7 @@
 export const navItems = [
-  { label: 'Spawn', href: '#spawn' },
-  { label: 'Loadout', href: '#skills' },
-  { label: 'Quests', href: '#projects' },
-  // { label: 'Campaign', href: '#experience' },
-  // { label: 'Logs', href: '#writing' },
+  { label: 'Approach', href: '#about' },
+  { label: 'Toolkit', href: '#skills' },
+  { label: 'Work', href: '#projects' },
   { label: 'Contact', href: '#contact' },
 ] as const
 

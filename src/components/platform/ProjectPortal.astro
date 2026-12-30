@@ -1,62 +1,84 @@
 ---
-type Portal = {
-  title: string
-  period: string
-  url: string
-  zone: string
-  summary: string
-  stack: readonly string[]
-}
+import { Image } from "astro:assets";
+import epd from "@/assets/projects/epd.webp";
+import costctl from "@/assets/projects/costctl.webp";
+import partyScout from "@/assets/projects/party-scout.webp";
 
-const { project, variant = 'cyan' } = Astro.props as { project: Portal; variant?: 'cyan' | 'lime' | 'amber' }
+type Project = {
+  title: string;
+  period: string;
+  url: string;
+  zone: string;
+  summary: string;
+  stack: readonly string[];
+};
+const {
+  project,
+  preview,
+  description,
+  featured = false,
+} = Astro.props as {
+  project: Project;
+  preview: string;
+  description: string;
+  featured?: boolean;
+};
+const images = { epd, costctl, "party-scout": partyScout };
+const screenshot = images[preview as keyof typeof images];
+const previewLabels = {
+  epd: "Carbon comparison interface",
+  costctl: "Authentication screen",
+  "party-scout": "Venue scouting homepage",
+};
+const previewLabel = previewLabels[preview as keyof typeof previewLabels];
 ---
 
-<article class:list={['portal-card group relative overflow-hidden rounded-[2rem] border bg-slate-900/78 p-5 shadow-[12px_12px_0_rgba(0,0,0,0.24)] backdrop-blur transition hover:-translate-y-1 md:p-6', variant]} data-gsap-child>
-  <div class="portal-arch pointer-events-none absolute right-5 top-5 grid size-20 place-items-center rounded-t-full border-2 border-current opacity-35" aria-hidden="true">
-    <span class="size-9 rounded-full bg-current opacity-25"></span>
-  </div>
-
-  <div class="relative z-10 flex min-h-full flex-col">
-    <div class="mb-6 flex flex-wrap items-start justify-between gap-3">
-      <div>
-        <p class="text-xs font-black uppercase tracking-[0.24em] text-slate-400">{project.zone}</p>
-        <h3 class="mt-2 text-2xl font-black text-white">{project.title}</h3>
+<article class:list={["project", { "project-featured": featured }]}>
+  <a class="project-link" href={project.url} target="_blank" rel="noreferrer">
+    <div class="project-preview" data-project={preview}>
+      <div class="preview-browser">
+        <div class="browser-bar" aria-hidden="true">
+          <span class="browser-dots"><i></i><i></i><i></i></span><span
+            class="mono">{new URL(project.url).hostname}</span
+          ><span>↗</span>
+        </div>
+        <Image
+          src={screenshot}
+          alt={`${project.title}: ${previewLabel.toLowerCase()}`}
+          widths={[640, 960, 1280]}
+          sizes={featured
+            ? "(min-width: 1000px) 720px, (min-width: 640px) 80vw, 92vw"
+            : "(min-width: 1000px) 560px, (min-width: 640px) 45vw, 92vw"}
+          width={1280}
+          height={820}
+          loading="lazy"
+        />
       </div>
-      <!-- <span class="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-slate-300">{project.period}</span> -->
+      <span class="preview-caption mono">{previewLabel}</span>
     </div>
-
-    <p class="mb-5 text-pretty text-slate-300">{project.summary}</p>
-
-    <ul class="mb-6 flex flex-wrap gap-2" aria-label={`${project.title} technology stack`}>
-      {project.stack.map((item) => (
-        <li class="rounded-full border border-current/25 bg-slate-950/60 px-2.5 py-1 text-xs font-bold text-slate-200">{item}</li>
-      ))}
-    </ul>
-
-    <a
-      class="mt-auto inline-flex min-h-11 w-fit items-center rounded-full border-2 border-current bg-slate-950 px-4 py-2 text-sm font-black uppercase tracking-[0.18em] text-white transition group-hover:bg-white group-hover:text-slate-950"
-      href={project.url}
-      target="_blank"
-      rel="noreferrer"
-    >
-      Enter portal
-    </a>
-  </div>
+    <div class="project-copy">
+      <div class="project-meta mono">
+        <span
+          >{
+            featured
+              ? "Environmental data / AI"
+              : preview === "costctl"
+                ? "Personal finance / Full-stack"
+                : "Local-first / Browser storage"
+          }</span
+        ><span>{project.period}</span>
+      </div>
+      <h3>{project.title}<span aria-hidden="true">↗</span></h3>
+      <p>{description}</p>
+      <ul
+        class="project-stack mono"
+        aria-label={`${project.title} technology stack`}
+      >
+        {project.stack.map((item) => <li>{item}</li>)}
+      </ul>
+      <span class="project-cta"
+        >View project <span aria-hidden="true">↗</span></span
+      >
+    </div>
+  </a>
 </article>
-
-<style>
-  .portal-card.cyan {
-    border-color: rgba(56, 189, 248, 0.35);
-    color: #67e8f9;
-  }
-
-  .portal-card.lime {
-    border-color: rgba(190, 242, 100, 0.35);
-    color: #bef264;
-  }
-
-  .portal-card.amber {
-    border-color: rgba(251, 191, 36, 0.35);
-    color: #fbbf24;
-  }
-</style>
