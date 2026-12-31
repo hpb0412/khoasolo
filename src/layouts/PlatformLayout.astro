@@ -1,109 +1,20 @@
 ---
-import Document from '@/layouts/Document.astro'
-import PlatformHud from '@/components/platform/PlatformHud.astro'
-import { navItems } from '@/data/platformPortfolio'
+import Document from "@/layouts/Document.astro";
+import PlatformHud from "@/components/platform/PlatformHud.astro";
+import { navItems } from "@/data/platformPortfolio";
+import "@/styles/portfolio.css";
 
-const { title, desc, image } = Astro.props
+const { title, desc, image } = Astro.props;
 ---
 
-<Document title={title} desc={desc} image={image}>
-  <a
-    class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-lime-300 focus:px-4 focus:py-3 focus:font-black focus:text-slate-950"
-    href="#main"
-  >
-    Skip to content
-  </a>
+<Document title={title} desc={desc} image={image} themeColor="#141915">
+  <a class="portfolio-skip" href="#main"> Skip to content </a>
 
-  <div class="platform-world relative min-h-screen overflow-hidden text-slate-100">
-    <div class="world-backdrop pointer-events-none fixed inset-0 -z-10" aria-hidden="true">
-      <div class="grid-plane"></div>
-      <div class="distant-orb orb-one"></div>
-      <div class="distant-orb orb-two"></div>
-      <div class="mountain mountain-one"></div>
-      <div class="mountain mountain-two"></div>
-    </div>
-
+  <div class="portfolio-shell">
     <PlatformHud items={navItems} />
 
-    <main id="main" class="pt-20" tabindex="-1">
+    <main id="main" tabindex="-1">
       <slot />
     </main>
   </div>
 </Document>
-
-<style>
-  .world-backdrop {
-    background:
-      linear-gradient(180deg, rgba(7, 17, 31, 0.2), #07111f 82%),
-      radial-gradient(circle at 50% -10%, rgba(56, 189, 248, 0.2), transparent 34rem);
-  }
-
-  .grid-plane {
-    position: absolute;
-    inset: 0;
-    opacity: 0.28;
-    background-image:
-      linear-gradient(rgba(148, 163, 184, 0.18) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(148, 163, 184, 0.18) 1px, transparent 1px);
-    background-size: 48px 48px;
-    mask-image: linear-gradient(to bottom, transparent, black 20%, black 70%, transparent);
-  }
-
-  .distant-orb {
-    position: absolute;
-    border-radius: 999px;
-    filter: blur(1px);
-  }
-
-  .orb-one {
-    right: 8vw;
-    top: 12vh;
-    width: 9rem;
-    height: 9rem;
-    background: radial-gradient(circle, rgba(190, 242, 100, 0.55), rgba(34, 197, 94, 0.12) 58%, transparent 60%);
-  }
-
-  .orb-two {
-    left: 10vw;
-    top: 36vh;
-    width: 5rem;
-    height: 5rem;
-    background: radial-gradient(circle, rgba(56, 189, 248, 0.5), rgba(56, 189, 248, 0.1) 60%, transparent 62%);
-  }
-
-  .mountain {
-    position: absolute;
-    bottom: -8rem;
-    width: 42rem;
-    height: 22rem;
-    rotate: 45deg;
-    border: 1px solid rgba(56, 189, 248, 0.18);
-    background: linear-gradient(135deg, rgba(15, 23, 42, 0.85), rgba(14, 165, 233, 0.08));
-  }
-
-  .mountain-one {
-    left: -14rem;
-  }
-
-  .mountain-two {
-    right: -20rem;
-    bottom: -12rem;
-    opacity: 0.75;
-  }
-
-  @media (max-width: 767px) {
-    .grid-plane {
-      background-size: 32px 32px;
-      opacity: 0.2;
-    }
-
-    .orb-one {
-      right: -3rem;
-      top: 7rem;
-    }
-
-    .mountain {
-      opacity: 0.4;
-    }
-  }
-</style>

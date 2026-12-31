@@ -1,248 +1,274 @@
 ---
-import { Image } from 'astro:assets';
-import PlatformLayout from '@/layouts/PlatformLayout.astro'
-import StageHeader from '@/components/platform/StageHeader.astro'
-import SkillInventory from '@/components/platform/SkillInventory.astro'
-import ProjectPortal from '@/components/platform/ProjectPortal.astro'
-import PlatformFooter from '@/components/platform/PlatformFooter.astro'
-import Avatar from "@/assets/avatar.jpeg"
-import { contacts, experiments, projects, skillGroups, stats, values } from '@/data/platformPortfolio'
+import { Image } from "astro:assets";
+import PlatformLayout from "@/layouts/PlatformLayout.astro";
+import PlatformBridge from "@/components/platform/PlatformBridge.astro";
+import StageHeader from "@/components/platform/StageHeader.astro";
+import SkillInventory from "@/components/platform/SkillInventory.astro";
+import ProjectPortal from "@/components/platform/ProjectPortal.astro";
+import ExperienceCheckpoint from "@/components/platform/ExperienceCheckpoint.astro";
+import PlatformFooter from "@/components/platform/PlatformFooter.astro";
+import Avatar from "@/assets/avatar.jpeg";
+import {
+  contacts,
+  experience,
+  experiments,
+  experimentTools,
+  profile,
+  projects,
+  skillGroups,
+  values,
+} from "@/data/platformPortfolio";
 
-const years = new Date().getFullYear() - 2012
-
-const title = 'Khoa Do — Full-Stack Engineer Portfolio'
-const desc = 'Senior Full-Stack Engineer building fast, maintainable production systems with TypeScript, React, Node.js, cloud technologies, and AI-assisted development.'
+const { title, description: desc } = profile;
 const image = {
-  url: 'https://ik.imagekit.io/hpb/tr:w-1200/khoasolo-cover.jpg?updatedAt=1680789804228',
-  alt: 'KhoaSolo portfolio cover image',
+  url: "https://ik.imagekit.io/hpb/tr:w-1200/khoasolo-cover.jpg?updatedAt=1680789804228",
+  alt: "KhoaSolo portfolio cover image",
   w: 1200,
   h: 628,
-}
+};
 ---
 
 <PlatformLayout title={title} desc={desc} image={image}>
   <div data-landing-page>
-  <section id="spawn" class="relative isolate px-4 py-16 md:px-6 md:py-24 lg:py-28">
-    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-slate-950/70 to-transparent" aria-hidden="true"></div>
-    <div class="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
-      <div class="relative z-10">
-        <p class="mb-4 inline-flex rounded-full border border-cyan-300/30 bg-cyan-300/10 px-3 py-1 text-xs font-black uppercase tracking-[0.24em] text-cyan-100" data-gsap-hero>
-          Spawn Point
-        </p>
-        <h1 class="max-w-5xl text-balance text-5xl font-black tracking-[-0.06em] text-white sm:text-6xl lg:text-7xl" data-gsap-hero>
-          I build fast, maintainable production systems
+    <section id="spawn" class="hero section-wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="identity-line" data-hero-enter>
+          <Image
+            src={Avatar}
+            alt="Khoa Do’s illustrated portrait"
+            width={44}
+            height={44}
+            densities={[1, 2, 3, 4]}
+            format="png"
+            loading="eager"
+            class="identity-avatar"
+          />
+          <p>
+            <span>Khoa Do</span><span class="mono">{profile.role}</span>
+          </p>
+        </div>
+        <h1 id="hero-title" data-hero-enter>
+          I give complex<br class="desktop-break" /> systems a<br
+            class="desktop-break"
+          />
+          <span>way forward.</span>
         </h1>
-        <p class="mt-6 max-w-2xl text-pretty text-lg text-slate-300 md:text-xl" data-gsap-hero>
-          I am Khoa Do, a Senior Full-Stack Engineer with {years}+ years of experience modernizing complex web platforms, respecting legacy constraints, and shipping reliable user experiences across frontend, backend, cloud, and AI-assisted workflows.
+        <p class="hero-description" data-hero-enter>
+          {profile.introduction}
         </p>
-
-        <div class="mt-8 flex flex-col gap-3 sm:flex-row" data-gsap-hero>
-          <a class="inline-flex min-h-12 items-center justify-center rounded-full border-2 border-lime-300 bg-lime-300 px-5 py-3 text-sm font-black uppercase tracking-[0.18em] text-slate-950 shadow-[6px_6px_0_#0ea5e9] transition hover:-translate-y-1" href="#projects">
-            View projects
-          </a>
-          <a class="inline-flex min-h-12 items-center justify-center rounded-full border-2 border-cyan-300/50 bg-slate-950/70 px-5 py-3 text-sm font-black uppercase tracking-[0.18em] text-cyan-100 transition hover:-translate-y-1 hover:border-lime-300 hover:text-lime-200" href="#contact">
-            Start a conversation
-          </a>
+        <div class="hero-actions" data-hero-enter>
+          <a class="button button-primary" href="#experience"
+            >Explore my work <span aria-hidden="true">↗</span></a
+          >
+          <a class="text-link" href="#contact"
+            >Let’s talk <span aria-hidden="true">↗</span></a
+          >
         </div>
-
-        <!-- <dl class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"> -->
-        <!--   {stats.map((stat) => ( -->
-        <!--     <div class="rounded-2xl border border-cyan-300/20 bg-slate-900/70 p-4 backdrop-blur"> -->
-        <!--       <dt class="text-sm font-bold text-slate-400">{stat.label}</dt> -->
-        <!--       <dd class="mt-1 text-2xl font-black text-lime-200">{stat.value}</dd> -->
-        <!--     </div> -->
-        <!--   ))} -->
-        <!-- </dl> -->
       </div>
-
-      <aside class="relative lg:min-h-[34rem]" aria-label="Engineer status card">
-        <div class="engineer-card relative rounded-[2rem] border-2 border-cyan-300/35 bg-slate-900/85 p-5 shadow-[18px_18px_0_rgba(14,165,233,0.12)] backdrop-blur md:p-6 lg:absolute lg:inset-x-2 lg:bottom-4">
-          <div class="mb-5 flex items-center justify-between border-b border-cyan-300/20 pb-4">
-            <span class="text-xs font-black uppercase tracking-[0.24em] text-cyan-200">Character status</span>
-            <span class="rounded-full bg-lime-300 px-2 py-1 text-xs font-black text-slate-950">UNLOCKABLE</span>
-          </div>
-
-          <div class="grid gap-5 sm:grid-cols-[7rem_1fr] sm:items-center">
-            <div class="status-avatar grid size-28 place-items-center rounded-3xl border-4 border-lime-300 bg-slate-950 text-4xl font-black text-white shadow-[10px_10px_0_#0ea5e9] overflow-hidden">
-              <Image src={Avatar} alt="Khoa Do Profile Image" class=""/>
-            </div>
-            <div>
-              <p class="text-xs font-black uppercase tracking-[0.24em] text-slate-400">Class</p>
-              <p class="mt-1 text-2xl font-black text-white">Senior Full-Stack Engineer</p>
-              <p class="mt-3 text-sm text-slate-300">
-                A production-minded builder who works from UI to API, database, deployment, and engineering workflow — with continuous learning as the operating habit
-              </p>
-            </div>
-          </div>
-
-          <dl class="mt-7 grid gap-3 font-mono text-sm">
-            <div class="rounded-2xl border border-slate-700 bg-slate-950/70 p-4 transition hover:-translate-y-0.5 hover:border-lime-300/60">
-              <dt class="text-lime-300">loadout</dt>
-              <dd class="mt-1 text-slate-200">TypeScript · React · Node · PostgreSQL · Docker · AI SDK</dd>
-            </div>
-            <div class="rounded-2xl border border-slate-700 bg-slate-950/70 p-4 transition hover:-translate-y-0.5 hover:border-lime-300/60">
-              <dt class="text-cyan-300">mission</dt>
-              <dd class="mt-1 text-slate-200">Modernize complex platforms without breaking production.</dd>
-            </div>
-            <div class="rounded-2xl border border-slate-700 bg-slate-950/70 p-4 transition hover:-translate-y-0.5 hover:border-lime-300/60">
-              <dt class="text-amber-300">rule</dt>
-              <dd class="mt-1 text-slate-200">Respect the legacy, then improve the path forward.</dd>
-            </div>
-          </dl>
-
-          <!-- <div class="mt-6 rounded-2xl border border-lime-300/25 bg-lime-300/10 p-4"> -->
-          <!--   <p class="text-xs font-black uppercase tracking-[0.22em] text-lime-200">Active perk</p> -->
-          <!--   <p class="mt-2 text-sm font-bold text-slate-200">Continuous learning and steady improvement.</p> -->
-          <!-- </div> -->
-        </div>
-      </aside>
-    </div>
-  </section>
-
-  <section id="about" class="relative px-4 py-16 md:px-6 md:py-24">
-    <div class="mx-auto max-w-7xl">
-      <StageHeader eyebrow="Mission briefing" title="Modernization, not demolition." description="My strongest work happens inside real production constraints: old systems, active users, cross-region teams, business deadlines, and a need for technical progress that does not lose operational knowledge." />
-      <div class="grid gap-4 md:grid-cols-3" data-gsap-stagger>
-        {values.map((value) => (
-          <article class="rounded-[2rem] border border-cyan-300/20 bg-slate-900/75 p-6 shadow-[10px_10px_0_rgba(190,242,100,0.08)] backdrop-blur  transition hover:-translate-y-1 hover:border-lime-300/60" data-gsap-child>
-            <h3 class="text-xl font-black text-white">{value.title}</h3>
-            <p class="mt-3 text-slate-300">{value.body}</p>
-          </article>
-        ))}
+      <PlatformBridge />
+      <div class="hero-baseline mono">
+        <span>Building for production since 2013</span>
+        <a href="#about">The approach <span aria-hidden="true">↓</span></a>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="skills" class="relative px-4 py-16 md:px-6 md:py-24">
-    <div class="mx-auto max-w-7xl">
-      <StageHeader eyebrow="Inventory" title="Tools collected across the platform path." description="The stack is broad because the work is broad: interfaces, APIs, databases, cloud deployment, CI/CD, internal libraries, and AI-assisted development loops." />
-      <SkillInventory groups={skillGroups} />
+    <div class="career-strip section-wrap" aria-label="Career at a glance">
+      <p>
+        <span class="career-value">{profile.yearsExperience}</span><span
+          >years shipping<br />production software</span
+        >
+      </p>
+      {
+        experience.slice(0, 2).map((item) => (
+          <p>
+            <>
+              <span class="career-company">{item.company}</span>
+              <span>
+                {item.role}
+                <br />
+                <span class="mono">{item.period}</span>
+              </span>
+            </>
+          </p>
+        ))
+      }
     </div>
-  </section>
 
-  <section id="projects" class="relative px-4 py-16 md:px-6 md:py-24">
-    <div class="mx-auto max-w-7xl">
-      <StageHeader eyebrow="Side quests" title="Personal products and applied experiments." description="These projects are where I test ideas end-to-end: AI data extraction, full-stack dashboards, browser storage, and production-friendly interfaces." />
-      <div class="grid gap-5 lg:grid-cols-3" data-gsap-stagger>
-        {projects.map((project, index) => (
-          <ProjectPortal project={project} variant={index === 1 ? 'lime' : index === 2 ? 'amber' : 'cyan'} />
-        ))}
+    <section
+      id="about"
+      class="portfolio-section section-wrap"
+      aria-labelledby="about-title"
+    >
+      <StageHeader
+        eyebrow="The approach"
+        title="Modernization, not demolition."
+        id="about-title"
+        description="A working system holds years of decisions, business knowledge, and real users. I find the path forward without losing what got it here."
+      />
+      <div class="principles">
+        {
+          values.map((value, index) => (
+            <article class="principle">
+              <span class="principle-number mono" aria-hidden="true">
+                0{index + 1}
+              </span>
+              <h3>{value.title}</h3>
+              <p>{value.body}</p>
+            </article>
+          ))
+        }
       </div>
-    </div>
-  </section>
-
-  <section id="experiments" class="relative px-4 py-16 md:px-6 md:py-24">
-    <div class="mx-auto max-w-7xl">
-      <StageHeader eyebrow="Hidden labs" title="Research that keeps the craft sharp." description="Lower-level experiments and AI systems help me understand the tools behind the tools, not just their APIs." />
-      <div class="grid gap-5 lg:grid-cols-3" data-gsap-stagger>
-        {experiments.map((project, index) => (
-          <ProjectPortal project={project} variant={index === 0 ? 'lime' : index === 1 ? 'cyan' : 'amber'} />
-        ))}
+      <div class="production-note">
+        <p class="mono">What that looked like at Zalora</p>
+        <p>
+          <strong>36.7% less JavaScript</strong> in the catalog. <strong
+            >15 → 8 minute</strong
+          > compile times. Progress you can measure, inside a platform people already
+          depend on.
+        </p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- <section id="experience" class="relative px-4 py-16 md:px-6 md:py-24"> -->
-  <!--   <div class="mx-auto max-w-7xl"> -->
-  <!--     <StageHeader eyebrow="Main campaign" title="From automation engines to regional-scale platforms." description="A career path through test automation, high-traffic e-commerce, fintech customer experiences, architecture modernization, and engineering mentorship." /> -->
-  <!--     <div class="relative space-y-5 before:absolute before:left-6 before:top-8 before:hidden before:h-[calc(100%-4rem)] before:w-1 before:bg-gradient-to-b before:from-lime-300 before:via-cyan-300 before:to-amber-300 md:before:block"> -->
-  <!--       {experience.map((item) => <ExperienceCheckpoint item={item} />)} -->
-  <!--     </div> -->
-  <!--   </div> -->
-  <!-- </section> -->
+    <section
+      id="skills"
+      class="portfolio-section toolkit-section"
+      aria-labelledby="skills-title"
+    >
+      <div class="section-wrap toolkit-layout">
+        <StageHeader
+          eyebrow="The toolkit"
+          title="The whole delivery loop"
+          id="skills-title"
+          description="React and TypeScript first, backed by Node.js, testing, and delivery tools that keep production changes predictable."
+        />
+        <SkillInventory groups={skillGroups} />
+      </div>
+    </section>
 
-  <!-- <section id="writing" class="relative px-4 py-16 md:px-6 md:py-24"> -->
-  <!--   <div class="mx-auto max-w-7xl"> -->
-  <!--     <StageHeader eyebrow="Field notes" title="Writing and saved logs." description="A small collection of notes from migrations, AI exploration, and technical curiosity." /> -->
-  <!--     <div class="grid gap-4 md:grid-cols-3"> -->
-  <!--       {allPosts.map((post) => ( -->
-  <!--         <article class="rounded-[2rem] border border-cyan-300/20 bg-slate-900/72 p-5 backdrop-blur transition hover:-translate-y-1 hover:border-lime-300/60"> -->
-  <!--           <p class="mb-3 text-xs font-black uppercase tracking-[0.24em] text-cyan-200">Save log</p> -->
-  <!--           <h3 class="text-xl font-black text-white"> -->
-  <!--             <a class="hover:text-lime-200" href={`/posts/${post.id}`}>{post.data.title}</a> -->
-  <!--           </h3> -->
-  <!--           {post.data.description && <p class="mt-3 text-sm text-slate-300">{post.data.description}</p>} -->
-  <!--         </article> -->
-  <!--       ))} -->
-  <!--     </div> -->
-  <!--   </div> -->
-  <!-- </section> -->
+    <section
+      id="experience"
+      class="portfolio-section section-wrap experience-section"
+      aria-labelledby="experience-title"
+    >
+      <StageHeader
+        eyebrow="Professional impact"
+        title="The work behind the approach."
+        id="experience-title"
+        description="Frontend architecture, platform migrations, and technical leadership inside fintech and e-commerce teams."
+      />
+      <div class="experience-list">
+        {experience.map((item) => <ExperienceCheckpoint item={item} />)}
+      </div>
+    </section>
 
-  <section id="contact" class="relative px-4 py-16 md:px-6 md:py-24">
-    <div class="mx-auto max-w-7xl rounded-[2.5rem] border border-lime-300/30 bg-gradient-to-br from-slate-900/92 to-cyan-950/70 p-6 shadow-[16px_16px_0_rgba(190,242,100,0.1)] backdrop-blur md:p-10" data-gsap-reveal>
-      <div class="grid gap-8 lg:grid-cols-[1fr_0.8fr] lg:items-center">
+    <section
+      id="projects"
+      class="portfolio-section section-wrap"
+      aria-labelledby="projects-title"
+    >
+      <StageHeader
+        eyebrow="Selected work"
+        title="Ideas, taken all the way."
+        id="projects-title"
+        description="A featured environmental-data tool, alongside earlier work in small-business finance tracking and local-first browser storage."
+      />
+      <div class="project-grid">
+        {projects.map((project) => <ProjectPortal project={project} />)}
+      </div>
+    </section>
+
+    <section
+      id="experiments"
+      class="portfolio-section lab-section"
+      aria-labelledby="experiments-title"
+    >
+      <div class="section-wrap lab-layout">
         <div>
-          <p class="mb-3 inline-flex rounded-full border border-lime-300/40 bg-lime-300/10 px-3 py-1 text-xs font-black uppercase tracking-[0.24em] text-lime-200">Final gate</p>
-          <h2 class="text-balance text-4xl font-black tracking-tight text-white md:text-6xl">Have a complex platform to modernize?</h2>
-          <p class="mt-5 max-w-2xl text-lg text-slate-300">Let’s talk about performance, maintainability, migration paths, AI-assisted engineering workflows, or the next product system you need to ship.</p>
+          <StageHeader
+            eyebrow="Off the main path"
+            title="Build it to understand it."
+            id="experiments-title"
+            description="An agent, a neural network, a parser. Smaller explorations into the tools behind the tools."
+          />
+          <a
+            class="text-link"
+            href="https://github.com/hpb0412"
+            target="_blank"
+            rel="noreferrer">More on GitHub <span aria-hidden="true">↗</span></a
+          >
+          <div class="experiment-tools">
+            <p class="mono">Exploration tools</p>
+            <ul aria-label="Tools used for personal experiments">
+              {experimentTools.map((tool) => <li>{tool}</li>)}
+            </ul>
+          </div>
         </div>
-        <div class="space-y-3" data-gsap-stagger>
-          {contacts.map((contact) => (
-            <a class="flex min-h-14 items-center justify-between gap-4 rounded-2xl border border-cyan-300/20 bg-slate-950/70 px-4 py-3 font-bold text-slate-200 transition hover:-translate-y-1 hover:border-lime-300 hover:text-lime-200" href={contact.href} target={contact.href.startsWith('http') ? '_blank' : undefined} rel={contact.href.startsWith('http') ? 'noreferrer' : undefined} data-gsap-child>
-              <span class="text-[8px] md:text-xs uppercase tracking-[0.22em] text-slate-400">{contact.label}</span>
-              <span class="text-[11px] md:text-xs text-right">{contact.value}</span>
-            </a>
-          ))}
+        <div class="experiment-list">
+          {
+            experiments.map((project) => (
+              <article class="experiment">
+                <a href={project.url} target="_blank" rel="noreferrer">
+                  <div class="experiment-heading">
+                    <>
+                      <h3>{project.title}</h3>
+                      <span aria-hidden="true">↗</span>
+                    </>
+                  </div>
+                  <p>{project.summary}</p>
+                  <span class="experiment-stack mono">
+                    {project.stack.join(" / ")}
+                  </span>
+                </a>
+              </article>
+            ))
+          }
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <PlatformFooter />
+    <section
+      id="contact"
+      class="portfolio-section contact-section section-wrap"
+      aria-labelledby="contact-title"
+    >
+      <p class="section-eyebrow mono">
+        <span class="checkpoint" aria-hidden="true"></span>The next chapter
+      </p>
+      <div class="contact-layout">
+        <div>
+          <h2 id="contact-title">What’s your<br />next hard problem?</h2>
+          <p>
+            A platform to modernize, a product to build, or a technical knot to
+            untangle. Let’s talk it through.
+          </p>
+        </div>
+        <div class="contact-links">
+          {
+            contacts.map((contact) => (
+              <a
+                href={contact.href}
+                target={contact.href.startsWith("http") ? "_blank" : undefined}
+                rel={contact.href.startsWith("http") ? "noreferrer" : undefined}
+              >
+                <span class="mono">{contact.label}</span>
+                <span>
+                  {contact.label === "Email"
+                    ? contact.value
+                    : contact.label === "GitHub"
+                      ? "hpb0412"
+                      : "Khoa Do"}{" "}
+                  <span aria-hidden="true">↗</span>
+                </span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+    <PlatformFooter />
   </div>
 </PlatformLayout>
 
 <script>
-  import '@/scripts/landingAnimations'
+  import "@/scripts/landingAnimations";
 </script>
-
-<style>
-  [data-gsap-hero],
-  [data-gsap-reveal],
-  [data-gsap-child],
-  .engineer-card,
-  .grid-plane,
-  .distant-orb {
-    will-change: transform, opacity;
-  }
-
-  .engineer-card::before {
-    content: '';
-    position: absolute;
-    pointer-events: none;
-  }
-
-  /* .engineer-card::before { */
-  /*   inset: -1rem 18% auto auto; */
-  /*   width: 5rem; */
-  /*   height: 5rem; */
-  /*   border: 2px solid rgba(190, 242, 100, 0.55); */
-  /*   border-radius: 1.4rem; */
-  /*   rotate: 12deg; */
-  /* } */
-
-  .status-avatar {
-    animation: idle-float 4s ease-in-out infinite;
-  }
-
-  @keyframes idle-float {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-0.5rem);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    [data-gsap-hero],
-    [data-gsap-reveal],
-    [data-gsap-child],
-    .engineer-card,
-    .grid-plane,
-    .distant-orb {
-      will-change: auto;
-    }
-  }
-</style>

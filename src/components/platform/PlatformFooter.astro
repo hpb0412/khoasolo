@@ -1,12 +1,28 @@
 ---
-const currentYear = new Date().getFullYear()
+import AppearanceControl from "@/components/platform/AppearanceControl.astro";
+const currentYear = new Date().getFullYear();
 ---
 
-<footer class="relative border-t border-cyan-300/20 bg-slate-950/80 px-4 py-8 md:px-6">
-  <div class="mx-auto flex max-w-7xl flex-col gap-3 text-sm text-slate-400 md:flex-row md:items-center md:justify-between">
-    <p>Copyright © {currentYear} Khoa Do.</p>
-    <p>
-      Powered by <a class="font-bold text-cyan-200 hover:text-lime-200" href="https://astro.build/">Astro</a>, TypeScript, and Tailwind CSS.
-    </p>
+<footer class="portfolio-footer section-wrap">
+  <a class="wordmark" href="#spawn" aria-label="KhoaSolo, back to top"
+    >khoa<span class="wordmark-solo">solo</span><span class="wordmark-period"
+      >.</span
+    ></a
+  >
+  <div class="footer-meta mono">
+    <span>© {currentYear} Khoa Do ·</span>
+    <div class="footer-built-with">
+      <span
+        >Built with <a
+          href="https://astro.build/"
+          target="_blank"
+          rel="noreferrer">Astro</a
+        ></span
+      >
+      <AppearanceControl />
+    </div>
   </div>
+  <a class="footer-top" href="#spawn"
+    >Back to top <span aria-hidden="true">↑</span></a
+  >
 </footer>

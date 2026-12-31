@@ -1,136 +1,120 @@
-import { gsap } from "gsap";
-
-let matchMedia: gsap.MatchMedia | undefined;
-let hasInitialized = false;
-
-const selectAll = <T extends Element>(selector: string, scope: ParentNode) =>
-  Array.from(scope.querySelectorAll<T>(selector));
-
-function resetAnimationState(root: HTMLElement) {
-  gsap.set(
-    selectAll<HTMLElement>(
-      "[data-gsap-hero], [data-gsap-reveal], [data-gsap-child]",
-      root,
-    ),
-    { autoAlpha: 1, clearProps: "transform,opacity,visibility" },
-  );
-}
-
-function initLandingAnimations() {
-  if (hasInitialized) return;
-
+// Content is always visible. Motion is an enhancement, never a loading gate.
+function initLanding() {
   const root = document.querySelector<HTMLElement>("[data-landing-page]");
-  if (!root) return;
+  if (!root || root.dataset.initialized) return;
+  root.dataset.initialized = "true";
 
-  hasInitialized = true;
-  matchMedia?.revert();
-  matchMedia = gsap.matchMedia();
-
-  matchMedia.add(
-    {
-      canAnimate: "(prefers-reduced-motion: no-preference)",
-      reduceMotion: "(prefers-reduced-motion: reduce)",
-    },
-    (context) => {
-      const { canAnimate, reduceMotion } = context.conditions as {
-        canAnimate: boolean;
-        reduceMotion: boolean;
-      };
-
-      if (reduceMotion || !canAnimate) {
-        resetAnimationState(root);
-        return;
-      }
-
-      gsap.defaults({ duration: 0.7, ease: "power3.out" });
-
-      const heroItems = selectAll<HTMLElement>("[data-gsap-hero]", root);
-      const revealItems = selectAll<HTMLElement>("[data-gsap-reveal]", root);
-      const staggerGroups = selectAll<HTMLElement>("[data-gsap-stagger]", root);
-      const staggerItems = staggerGroups.flatMap((group) =>
-        selectAll<HTMLElement>("[data-gsap-child]", group),
-      );
-
-      gsap.set([...heroItems, ...revealItems, ...staggerItems], {
-        autoAlpha: 0,
-        y: 24,
-      });
-
-      gsap
-        .timeline({ defaults: { duration: 0.75, ease: "power3.out" } })
-        .to(heroItems, { autoAlpha: 1, y: 0, stagger: 0.08 })
-        .from(
-          ".engineer-card",
-          { autoAlpha: 0, y: 28, scale: 0.98, duration: 0.85 },
-          "-=0.35",
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const animations: Animation[] = [];
+  if (
+    !reduceMotion.matches &&
+    typeof Element.prototype.animate === "function"
+  ) {
+    root
+      .querySelectorAll<HTMLElement>("[data-hero-enter]")
+      .forEach((element, index) => {
+        animations.push(
+          element.animate(
+            [
+              { opacity: 0, transform: "translateY(8px)" },
+              { opacity: 1, transform: "translateY(0)" },
+            ],
+            {
+              duration: 480,
+              delay: index * 55,
+              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+              fill: "backwards",
+            },
+          ),
         );
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-
-            const target = entry.target as HTMLElement;
-            const items = target.hasAttribute("data-gsap-stagger")
-              ? selectAll<HTMLElement>("[data-gsap-child]", target)
-              : [target];
-
-            gsap.to(items, {
-              autoAlpha: 1,
-              y: 0,
-              stagger: 0.08,
-              clearProps: "transform,opacity,visibility",
-            });
-
-            observer.unobserve(target);
-          });
-        },
-        { threshold: 0.16, rootMargin: "0px 0px -8% 0px" },
-      );
-
-      revealItems.forEach((item) => observer.observe(item));
-      staggerGroups.forEach((group) => observer.observe(group));
-
-      gsap.to(".grid-plane", {
-        y: -48,
-        duration: 24,
-        ease: "none",
-        repeat: -1,
       });
-      gsap.to(".orb-one", {
-        x: 10,
-        y: -16,
-        duration: 6,
-        ease: "sine.inOut",
-        repeat: -1,
-        yoyo: true,
-      });
-      gsap.to(".orb-two", {
-        x: -8,
-        y: 12,
-        duration: 7,
-        ease: "sine.inOut",
-        repeat: -1,
-        yoyo: true,
-      });
+  }
+  const onMotionChange = () => {
+    if (reduceMotion.matches)
+      animations.forEach((animation) => animation.cancel());
+  };
+  reduceMotion.addEventListener("change", onMotionChange);
 
-      return () => {
-        observer.disconnect();
-      };
+  const menu = document.querySelector<HTMLDetailsElement>(".mobile-menu");
+  const summary = menu?.querySelector("summary");
+  menu?.querySelectorAll<HTMLAnchorElement>("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      menu.open = false;
+      const target = document.querySelector<HTMLElement>(link.hash);
+      if (target) {
+        target.setAttribute("tabindex", "-1");
+        target.focus({ preventScroll: true });
+      }
+    });
+  });
+  const onKeydown = (event: KeyboardEvent) => {
+    if (event.key === "Escape" && menu?.open) {
+      menu.open = false;
+      summary?.focus();
+    }
+  };
+  document.addEventListener("keydown", onKeydown);
+  const onOutsideClick = (event: MouseEvent) => {
+    if (menu?.open && !menu.contains(event.target as Node)) menu.open = false;
+  };
+  document.addEventListener("click", onOutsideClick);
+  const desktop = window.matchMedia("(min-width: 640px)");
+  const onDesktopChange = () => {
+    if (desktop.matches && menu) menu.open = false;
+  };
+  desktop.addEventListener("change", onDesktopChange);
+
+  const links = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>("[data-section-link]"),
+  );
+  const linkSections = new Map(
+    links.map((link) => [
+      link,
+      [link.hash.slice(1), ...(link.dataset.sectionAliases?.split(" ") ?? [])],
+    ]),
+  );
+  const sections = Array.from(
+    root.querySelectorAll<HTMLElement>("section[id]"),
+  );
+  let observer: IntersectionObserver | undefined;
+  if ("IntersectionObserver" in window) {
+    const visible = new Map<string, number>();
+    observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting)
+            visible.set(entry.target.id, entry.boundingClientRect.top);
+          else visible.delete(entry.target.id);
+        });
+        const current = Array.from(visible.entries()).sort(
+          (a, b) => a[1] - b[1],
+        )[0]?.[0];
+        links.forEach((link) => {
+          if (current && linkSections.get(link)?.includes(current))
+            link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        });
+      },
+      { rootMargin: "-20% 0px -55% 0px", threshold: 0 },
+    );
+    sections.forEach((section) => observer?.observe(section));
+  }
+
+  document.addEventListener(
+    "astro:before-swap",
+    () => {
+      animations.forEach((animation) => animation.cancel());
+      observer?.disconnect();
+      reduceMotion.removeEventListener("change", onMotionChange);
+      desktop.removeEventListener("change", onDesktopChange);
+      document.removeEventListener("keydown", onKeydown);
+      document.removeEventListener("click", onOutsideClick);
     },
+    { once: true },
   );
 }
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initLandingAnimations, {
-    once: true,
-  });
-} else {
-  initLandingAnimations();
-}
-
-document.addEventListener("astro:page-load", initLandingAnimations);
-document.addEventListener("astro:before-swap", () => {
-  hasInitialized = false;
-  matchMedia?.revert();
-});
+if (document.readyState === "loading")
+  document.addEventListener("DOMContentLoaded", initLanding, { once: true });
+else initLanding();
+document.addEventListener("astro:page-load", initLanding);

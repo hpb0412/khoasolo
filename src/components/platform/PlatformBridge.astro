@@ -1,0 +1,363 @@
+---
+// An actual little platform-world: old foundations, a migration, a new release.
+// Isometric geometry keeps the scene crisp without a canvas or a 3D runtime.
+const point = (u: number, v: number, z = 0) =>
+  `${((u - v) * 0.866).toFixed(2)},${((u + v) * 0.5 - z).toFixed(2)}`;
+const face = (points: number[][]) =>
+  points.map(([u, v, z]) => point(u, v, z)).join(" ");
+const block = (
+  u: number,
+  v: number,
+  w: number,
+  d: number,
+  z: number,
+  h: number,
+) => ({
+  top: face([
+    [u, v, z + h],
+    [u + w, v, z + h],
+    [u + w, v + d, z + h],
+    [u, v + d, z + h],
+  ]),
+  left: face([
+    [u, v + d, z],
+    [u + w, v + d, z],
+    [u + w, v + d, z + h],
+    [u, v + d, z + h],
+  ]),
+  right: face([
+    [u + w, v, z],
+    [u + w, v + d, z],
+    [u + w, v + d, z + h],
+    [u + w, v, z + h],
+  ]),
+});
+const oldGround = block(-90, 75, 180, 160, -72, 72);
+const newGround = block(-100, -235, 200, 160, -36, 72);
+const serverBase = block(-64, 134, 72, 64, 0, 12);
+const servers = [0, 1, 2].map((i) => block(-56, 142, 56, 48, 12 + i * 22, 18));
+const modules = [0, 1, 2].map((i) => block(-64, -211, 76, 64, 36 + i * 26, 22));
+// Both landings, the deck, and both parapets share the same slope.
+// The open ends meet the island edges, rather than floating above their tops.
+const bridgeStart = 75;
+const bridgeEnd = -75;
+const deckHeight = (v: number) =>
+  (36 * (bridgeStart - v)) / (bridgeStart - bridgeEnd);
+const halfWidth = 32;
+const wallThickness = 5;
+const wallHeight = 16;
+const innerEdge = halfWidth - wallThickness;
+const bridge = face([
+  [-innerEdge, bridgeStart, deckHeight(bridgeStart)],
+  [innerEdge, bridgeStart, deckHeight(bridgeStart)],
+  [innerEdge, bridgeEnd, deckHeight(bridgeEnd)],
+  [-innerEdge, bridgeEnd, deckHeight(bridgeEnd)],
+]);
+const parapet = (u0: number, u1: number) => ({
+  side: face([
+    [u1, bridgeStart, deckHeight(bridgeStart)],
+    [u1, bridgeEnd, deckHeight(bridgeEnd)],
+    [u1, bridgeEnd, deckHeight(bridgeEnd) + wallHeight],
+    [u1, bridgeStart, deckHeight(bridgeStart) + wallHeight],
+  ]),
+  end: face([
+    [u0, bridgeStart, deckHeight(bridgeStart)],
+    [u1, bridgeStart, deckHeight(bridgeStart)],
+    [u1, bridgeStart, deckHeight(bridgeStart) + wallHeight],
+    [u0, bridgeStart, deckHeight(bridgeStart) + wallHeight],
+  ]),
+  top: face([
+    [u0, bridgeStart, deckHeight(bridgeStart) + wallHeight],
+    [u1, bridgeStart, deckHeight(bridgeStart) + wallHeight],
+    [u1, bridgeEnd, deckHeight(bridgeEnd) + wallHeight],
+    [u0, bridgeEnd, deckHeight(bridgeEnd) + wallHeight],
+  ]),
+});
+const farWall = parapet(-halfWidth, -innerEdge);
+const nearWall = parapet(innerEdge, halfWidth);
+const character = point(0, -5, deckHeight(-5));
+const flag = point(60, -188, 36);
+---
+
+<figure class="bridge-figure">
+  <div class="scene-heading mono">
+    <span>A better path through the platform</span><span aria-hidden="true"
+      >↗</span
+    >
+  </div>
+  <svg
+    class="bridge-scene"
+    viewBox="-330 -292 690 580"
+    role="img"
+    aria-labelledby="bridge-title bridge-desc"
+  >
+    <title id="bridge-title">
+      Build a way forward, not a replacement for everything
+    </title>
+    <desc id="bridge-desc"
+      >An isometric U-shaped bridge with two continuous side walls connects an
+      established stone platform and its servers to a new green platform with
+      modular architecture. An engineer is seen from behind, walking toward the
+      next release.</desc
+    >
+    <!-- Survey lines belong to the construction, not the page background. -->
+    <g fill="none" stroke="#343b36" stroke-width="1" stroke-dasharray="3 7">
+      <path d="M-304 77 27 268 333 91 M-304 77 0-99 333 91"></path>
+      <path d="M-278 148 80-59 M-111 246 246 40"></path>
+    </g>
+    <g stroke="#161b18" stroke-width="1.5" stroke-linejoin="round">
+      <polygon points={newGround.left} fill="#4e6041"></polygon>
+      <polygon points={newGround.right} fill="#344431"></polygon>
+      <polygon points={newGround.top} fill="#a7bc83"></polygon>
+      <polygon
+        points={face([
+          [-90, -225, 36],
+          [90, -225, 36],
+          [90, -85, 36],
+          [-90, -85, 36],
+        ])}
+        fill="none"
+        stroke="#c6d5ab"
+        stroke-width="1"></polygon>
+      <polygon points={oldGround.left} fill="#343b37"></polygon>
+      <polygon points={oldGround.right} fill="#282e2a"></polygon>
+      <polygon class="foundation-surface" points={oldGround.top} fill="#59615a"
+      ></polygon>
+      <g fill="none" stroke="#7c847b" stroke-width="1">
+        {
+          [105, 145, 185].map((v) => (
+            <polyline
+              points={face([
+                [-90, v, 1],
+                [90, v, 1],
+              ])}
+            />
+          ))
+        }
+        {
+          [-45, 0, 45].map((u) => (
+            <polyline
+              points={face([
+                [u, 75, 1],
+                [u, 235, 1],
+              ])}
+            />
+          ))
+        }
+      </g>
+      <g fill="none" stroke="#59615a" stroke-width="1">
+        {
+          [-24, -48].map((z) => (
+            <polyline
+              points={face([
+                [-90, 235, z],
+                [90, 235, z],
+                [90, 75, z],
+              ])}
+            />
+          ))
+        }
+        {
+          [-45, 0, 45].map((u) => (
+            <polyline
+              points={face([
+                [u, 235, 0],
+                [u, 235, -72],
+              ])}
+            />
+          ))
+        }
+      </g>
+      <polygon points={serverBase.left} fill="#454c46"></polygon>
+      <polygon points={serverBase.right} fill="#383e39"></polygon>
+      <polygon points={serverBase.top} fill="#7d8479"></polygon>
+      {
+        servers.map((server) => (
+          <g>
+            <polygon points={server.left} fill="#646d63" />
+            <polygon points={server.right} fill="#454f46" />
+            <polygon points={server.top} fill="#969e90" />
+          </g>
+        ))
+      }
+      {
+        modules.map((module) => (
+          <g>
+            <polygon points={module.left} fill="#d1dfba" />
+            <polygon points={module.right} fill="#84996c" />
+            <polygon points={module.top} fill="#e2eccf" />
+          </g>
+        ))
+      }
+      <!-- Far wall first: the deck and engineer must stay in front of it. -->
+      <g data-bridge-part="far-wall">
+        <polygon points={farWall.side} fill="#a4b985"></polygon>
+        <polygon points={farWall.end} fill="#b5cb94"></polygon>
+        <polygon points={farWall.top} fill="#d7e5b8"></polygon>
+      </g>
+      <polygon data-bridge-part="deck" points={bridge} fill="#c6da9e"></polygon>
+      <polyline
+        points={face([
+          [0, bridgeStart - 8, deckHeight(bridgeStart - 8) + 0.5],
+          [0, bridgeEnd + 8, deckHeight(bridgeEnd + 8) + 0.5],
+        ])}
+        fill="none"
+        stroke="#f0f4d9"
+        stroke-width="2"
+        stroke-dasharray="8 8"></polyline>
+    </g>
+    <g
+      data-bridge-part="engineer"
+      transform={`translate(${character.replace(",", " ")})`}
+      stroke="#1c241d"
+      stroke-width="1.5"
+      stroke-linejoin="round"
+      stroke-linecap="round"
+    >
+      <ellipse
+        cx="0"
+        cy="1"
+        rx="12"
+        ry="4"
+        transform="rotate(-40)"
+        fill="#263b27"
+        opacity="0.25"
+        stroke="none"></ellipse>
+      <!-- Upright back view: a short stride and an easy, opposing arm swing. -->
+      <path
+        d="M-3.5-18 Q-1.5-16 0.9-13.5 L3.5-7.5"
+        fill="none"
+        stroke="#303b34"
+        stroke-width="5.5"></path>
+      <!-- Rounded toes point up/right; the squared heels face the viewer. -->
+      <g data-character-part="leading-shoe">
+        <path
+          d="M0.7-6.6 4.9-10.2 Q6.8-11.3 8-9.6 Q8.8-8.4 7.2-7.2 L2.5-3.8Z"
+          fill="#263029"></path>
+        <path
+          d="M0.9-6.2 2.3-4.3"
+          fill="none"
+          stroke="#77806d"
+          stroke-width="0.9"></path>
+      </g>
+      <path
+        d="M-5.5-33 Q-9-30-9.5-27 L-10.5-23"
+        fill="none"
+        stroke="#bb8758"
+        stroke-width="5"></path>
+      <ellipse
+        cx="-10.5"
+        cy="-21.5"
+        rx="1.8"
+        ry="2.3"
+        fill="#c9aa83"
+        stroke-width="1"></ellipse>
+      <path
+        d="M3.5-16 Q2-10 0.8-5 L-3 6.5"
+        fill="none"
+        stroke="#3b463b"
+        stroke-width="5.5"></path>
+      <g data-character-part="trailing-shoe">
+        <path
+          d="M-6.3 8.1-1.8 4.4 Q0 3.3 1.3 4.9 Q2.1 6.2 0.6 7.4 L-4.5 9.84Z"
+          fill="#263029"></path>
+        <path
+          d="M-6 8.1-4.5 9.5"
+          fill="none"
+          stroke="#77806d"
+          stroke-width="0.9"></path>
+      </g>
+      <path
+        d="M-5.5-35 Q-3-37 0-36 L6.5-33 Q8-31 7-27 L6-17 Q1-15-5-19 L-7-30 Q-8-33-5.5-35Z"
+        fill="#d8a36d"></path>
+      <path d="M5-33 Q8-31 7-27 L6-17 3-16 4-28Z" fill="#c18d5c" stroke="none"
+      ></path>
+      <path d="M-1-37 3-38 4-34 0-32.5Z" fill="#c9aa83"></path>
+      <path
+        d="M-3-38 C-5-40-5-44-3-47 C-1-50 4-50 7-47 C10-44 8-39 6-36 L2-35 Q-1-35-3-38Z"
+        fill="#28342a"></path>
+      <path d="M-2-44 Q1-48 5-45 Q2-46 0-42Z" fill="#3a4539" stroke="none"
+      ></path>
+      <!-- A compact backpack makes the rear view clear at the existing scale. -->
+      <g data-character-part="backpack" stroke-width="1">
+        <path
+          d="M-4.5-34 Q-7-30-5.5-25 M4-32 Q7-28 4.8-23"
+          fill="none"
+          stroke="#7a7654"
+          stroke-width="1.4"></path>
+        <path
+          d="M-2-31.8 Q-0.5-34 1-31.8"
+          fill="none"
+          stroke="#48573e"
+          stroke-width="1.3"></path>
+        <path
+          d="M-4.5-31 Q-2-33 1-31.5 L4-29.5 Q5-29 4.8-26.5 L4-20.5 Q1-18-3.5-20 L-5-27.5 Q-5.5-30-4.5-31Z"
+          fill="#67735c"
+          stroke="#374231"></path>
+        <path
+          d="M-3.5-25.2 3.5-23.5 3-20.8 Q0-19.8-3-21.3Z"
+          fill="#758169"
+          stroke="#4d5948"
+          stroke-width="0.7"></path>
+      </g>
+      <path
+        d="M6.5-31 Q9-27 8.8-23 L10-18.5"
+        fill="none"
+        stroke="#c5905c"
+        stroke-width="5.5"></path>
+      <ellipse
+        cx="10"
+        cy="-17"
+        rx="1.8"
+        ry="2.3"
+        fill="#c9aa83"
+        stroke-width="1"></ellipse>
+    </g>
+    <!-- Near wall last: correct depth without painting a pier over the deck. -->
+    <g
+      data-bridge-part="near-wall"
+      stroke="#161b18"
+      stroke-width="1.5"
+      stroke-linejoin="round"
+    >
+      <polygon points={nearWall.side} fill="#83996b"></polygon>
+      <polygon points={nearWall.end} fill="#b5cb94"></polygon>
+      <polygon points={nearWall.top} fill="#d7e5b8"></polygon>
+    </g>
+    <g class="release-flag" transform={`translate(${flag.replace(",", " ")})`}>
+      <path d="M0 0V-66" stroke="#e8efd8" stroke-width="2"></path>
+      <path d="M1-66 31-57 1-47Z" fill="#d5f1a1"></path>
+      <ellipse cy="1" rx="7" ry="3" fill="#748c59"></ellipse>
+    </g>
+    <!-- Labels stay real SVG text, never baked into an image. -->
+    <g
+      class="scene-labels"
+      fill="#b5bdb1"
+      font-family="'IBM Plex Mono', monospace"
+      font-size="12"
+    >
+      <path d="M-250 55-306 23V-60H-294" fill="none" stroke="#606b5d"></path>
+      <text data-scene-label="foundations" x="-294" y="-76"
+        >Existing foundations</text
+      >
+      <path d="M278-116 321-145V-183H213" fill="none" stroke="#606b5d"></path>
+      <text data-scene-label="release" x="213" y="-195" fill="#d5e5c1"
+        >Next release</text
+      >
+    </g>
+    <g
+      transform="translate(269 205)"
+      stroke="#849477"
+      stroke-width="1"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path d="M0 0V-24M0 0 21-12M0 0-21-12"></path>
+      <circle r="3" fill="#a7bc83" stroke="none"></circle>
+    </g>
+  </svg>
+  <figcaption class="scene-caption mono">
+    <span class="checkpoint" aria-hidden="true"></span>Keep what works. Build
+    what’s next.
+  </figcaption>
+</figure>
