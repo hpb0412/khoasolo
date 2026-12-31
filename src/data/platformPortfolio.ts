@@ -122,7 +122,7 @@ export const experience = [
   {
     company: 'Tamara Pay',
     role: 'Senior Software Engineer',
-    period: 'Jul 2021 — May 2026',
+    period: 'Jul 2021 — Jun 2026',
     summary:
       'Frontend architecture and platform modernization in fintech. Onboarded and mentored 4 to 5 engineers, collaborating with teams across Europe, the Middle East, and Asia.',
     highlights: [
