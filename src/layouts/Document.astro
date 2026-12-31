@@ -2,12 +2,6 @@
 import "@/styles/global.css";
 const { title, desc, image = {}, themeColor = "#243b55" } = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
-
-import appleTouchIcon from "@/assets/favicon/apple-touch-icon.png";
-import icon32 from "@/assets/favicon/favicon-32x32.png";
-import icon16 from "@/assets/favicon/favicon-16x16.png";
-/* import manifest from '@/assets/favicon/site.webmanifest'; */
-import maskIcon from "@/assets/favicon/safari-pinned-tab.svg";
 ---
 
 <html lang="en">
@@ -30,11 +24,22 @@ import maskIcon from "@/assets/favicon/safari-pinned-tab.svg";
     />
 
     <!-- Favicon -->
-    <link rel="apple-touch-icon" sizes="180x180" href={appleTouchIcon.src} />
-    <link rel="icon" type="image/png" sizes="32x32" href={icon32.src} />
-    <link rel="icon" type="image/png" sizes="16x16" href={icon16.src} />
-    <link rel="mask-icon" href={maskIcon.src} color="#243b55" />
-    <meta name="msapplication-TileColor" content="#243b55" />
+    <link
+      rel="icon"
+      type="image/x-icon"
+      sizes="16x16 32x32 48x48"
+      href="/favicon.ico"
+    />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#6b6b6b" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="application-name" content="KhoaSolo" />
+    <meta name="msapplication-config" content="/browserconfig.xml" />
+    <meta name="msapplication-TileImage" content="/mstile-150x150.png" />
+    <meta name="msapplication-TileColor" content="#1b1b1b" />
     <meta name="theme-color" content={themeColor} />
 
     <!-- Primary Meta Tags -->
