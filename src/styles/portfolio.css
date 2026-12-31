@@ -189,9 +189,9 @@ body:has(.portfolio-shell) {
 .identity-avatar {
   width: 44px;
   height: 44px;
+  flex-shrink: 0;
   border-radius: 50%;
   object-fit: cover;
-  filter: saturate(0.65);
 }
 .identity-line p {
   display: grid;
