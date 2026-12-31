@@ -846,6 +846,18 @@ body:has(.portfolio-shell) {
 .portfolio-footer .mono {
   color: var(--muted);
 }
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+}
+.footer-built-with {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
 .portfolio-footer .mono a {
   color: var(--secondary);
   text-decoration: underline;

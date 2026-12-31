@@ -5,10 +5,6 @@ import { navItems } from "@/data/platformPortfolio";
 import "@/styles/portfolio.css";
 
 const { title, desc, image } = Astro.props;
-// Dynamic import keeps the control, preview styles, and palettes out of builds.
-const PalettePreview = import.meta.env.DEV
-  ? (await import("@/components/dev/PalettePreview.astro")).default
-  : null;
 ---
 
 <Document title={title} desc={desc} image={image} themeColor="#141915">
@@ -20,6 +16,5 @@ const PalettePreview = import.meta.env.DEV
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    {PalettePreview && <PalettePreview />}
   </div>
 </Document>

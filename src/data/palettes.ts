@@ -1,4 +1,4 @@
-// Imported only by the development-only palette preview component.
+// Shared color palettes for the public footer appearance control.
 // These paint groups preserve the SVG's light/shade relationships, not its geometry.
 const sceneSources = {
   guide: ["#343b36"],
@@ -35,7 +35,7 @@ function scenePaint(tones: SceneTones): Record<string, string> {
   const paint: Record<string, string> = {};
   for (const group of Object.keys(sceneSources) as (keyof SceneTones)[]) {
     if (tones[group].length !== sceneSources[group].length) {
-      throw new Error(`Incomplete local palette paint group: ${group}`);
+      throw new Error(`Incomplete palette paint group: ${group}`);
     }
     sceneSources[group].forEach((source, index) => {
       paint[source] = tones[group][index];
@@ -44,7 +44,7 @@ function scenePaint(tones: SceneTones): Record<string, string> {
   return paint;
 }
 
-export const previewPalettes = [
+export const palettes = [
   {
     id: "green",
     label: "Forest charcoal + pale lime",
@@ -223,6 +223,122 @@ export const previewPalettes = [
         "#505e6b",
         "#7f837e",
         "#4a565f",
+      ],
+    }),
+  },
+  {
+    id: "ochre",
+    label: "Warm charcoal + golden ochre",
+    scheme: "dark",
+    ui: {
+      page: "#1b1912",
+      surface: "#242117",
+      hover: "#312c1d",
+      ink: "#f3eedf",
+      secondary: "#c1b79b",
+      muted: "#aa9e7f",
+      line: "#433c29",
+      accent: "#e5ca78",
+      accentInk: "#302711",
+      accentHover: "#f0dc9e",
+      preview: "#3a3221",
+      frame: "#857548",
+      browser: "#eee5ca",
+      browserInk: "#5d5130",
+      browserDot: "#b2a477",
+      caption: "#d1c19a",
+    },
+    scene: scenePaint({
+      guide: ["#3d3828"],
+      outline: ["#211d13"],
+      platform: ["#74622f", "#514523", "#c4aa5e", "#e4d3a0"],
+      stone: ["#3d3b30", "#2e2d24", "#6b6651", "#8b836b"],
+      plinth: ["#514a34", "#403b2b", "#948665"],
+      server: ["#7d7255", "#584f38", "#ae9f7d"],
+      module: ["#e0d3a0", "#aa9658", "#f1e8c6"],
+      bridge: [
+        "#c4af6c",
+        "#d6c184",
+        "#eadbad",
+        "#d8c58c",
+        "#f9efd0",
+        "#9c8951",
+      ],
+      flag: ["#eee5c9", "#f4d879", "#988144"],
+      annotation: ["#c0b79c", "#81734f", "#e4d5a8", "#a89970"],
+      clothing: [
+        "#28251a",
+        "#433a1c",
+        "#393b30",
+        "#4a4c3b",
+        "#282a22",
+        "#87856e",
+        "#2e3024",
+        "#474a36",
+        "#767052",
+        "#454329",
+        "#898160",
+        "#5d583e",
+        "#8e8051",
+        "#555030",
+      ],
+    }),
+  },
+  {
+    id: "rose",
+    label: "Rose charcoal + blush",
+    scheme: "dark",
+    ui: {
+      page: "#1c1519",
+      surface: "#251c21",
+      hover: "#33252d",
+      ink: "#f4eaf0",
+      secondary: "#c4aeb9",
+      muted: "#ad96a2",
+      line: "#49333f",
+      accent: "#edb1c8",
+      accentInk: "#321824",
+      accentHover: "#f4ccdc",
+      preview: "#3e2b35",
+      frame: "#866572",
+      browser: "#eee0e7",
+      browserInk: "#654753",
+      browserDot: "#b79aa7",
+      caption: "#d4bcc8",
+    },
+    scene: scenePaint({
+      guide: ["#3f2f38"],
+      outline: ["#21171c"],
+      platform: ["#75505f", "#503642", "#bd91a2", "#e2bfcd"],
+      stone: ["#40343b", "#30262c", "#6c5963", "#927b87"],
+      plinth: ["#56404c", "#403039", "#977984"],
+      server: ["#7d626f", "#57404c", "#ae929e"],
+      module: ["#e5cad5", "#ae7f93", "#f4e1e9"],
+      bridge: [
+        "#c29bad",
+        "#d6b0c1",
+        "#ecd1de",
+        "#d9b5c6",
+        "#f9ebf1",
+        "#9c7487",
+      ],
+      flag: ["#f0dfe7", "#f3b7d0", "#986b80"],
+      annotation: ["#c7adb9", "#886675", "#edccdb", "#aa8194"],
+      clothing: [
+        "#2c1c24",
+        "#49303c",
+        "#3d3039",
+        "#51404b",
+        "#2b232a",
+        "#947b88",
+        "#32242d",
+        "#4b3945",
+        "#7c626f",
+        "#4a3541",
+        "#927582",
+        "#654d59",
+        "#977084",
+        "#5c424f",
       ],
     }),
   },

@@ -1,4 +1,5 @@
 ---
+import AppearanceControl from "@/components/platform/AppearanceControl.astro";
 const currentYear = new Date().getFullYear();
 ---
 
@@ -8,12 +9,19 @@ const currentYear = new Date().getFullYear();
       >.</span
     ></a
   >
-  <p class="mono">
-    © {currentYear} Khoa Do · Built with <a
-      href="https://astro.build/"
-      target="_blank"
-      rel="noreferrer">Astro</a>
-  </p>
+  <div class="footer-meta mono">
+    <span>© {currentYear} Khoa Do ·</span>
+    <div class="footer-built-with">
+      <span
+        >Built with <a
+          href="https://astro.build/"
+          target="_blank"
+          rel="noreferrer">Astro</a
+        ></span
+      >
+      <AppearanceControl />
+    </div>
+  </div>
   <a class="footer-top" href="#spawn"
     >Back to top <span aria-hidden="true">↑</span></a
   >
