@@ -1,6 +1,6 @@
 export const profile = {
   role: 'Senior Frontend Engineer',
-  title: 'Khoa Do — Senior Frontend Engineer | Node.js',
+  title: 'Khoa Do — Senior Frontend Engineer | Node.js Full-Stack Development',
   description:
     'Senior Frontend Engineer with 13+ years in software engineering, specializing in frontend architecture, platform modernization, and technical leadership in fintech and e-commerce. React, TypeScript, and Node.js full-stack delivery.',
   introduction:
